@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the research note and identify the revision used."
+title: "A denominator bound for the density of sets avoiding {n, 2n, 3n}"
+type: software
+authors:
+  - family-names: "Rusakiewicz Serna"
+    given-names: "Juan"
+repository-code: "https://github.com/jrusakie/erdos-168"
+date-released: 2026-12-23
