@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Please cite the research note and identify the revision used."
-title: "A denominator bound for the density of sets avoiding {n, 2n, 3n}"
+message: "Please cite the relevant research note and identify the revision used."
+title: "A denominator bound and finite strips for the density of sets avoiding {n, 2n, 3n}"
 type: software
 authors:
   - family-names: "Rusakiewicz Serna"

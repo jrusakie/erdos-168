@@ -18,7 +18,8 @@ with open(sys.argv[1], encoding="utf-8") as source:
     report = source.read()
     got = re.findall(r"'(.*?)' depends on axioms: \[(.*?)\]", report)
     got.extend((name, "") for name in re.findall(r"'(.*?)' does not depend on any axioms", report))
-expected = {"SmoothDensity.integers", "SmoothDensity.interval", "SmoothDensity.Window.window"}
+expected = {'SmoothDensity.Strip.lowWitness', 'SmoothDensity.Strip.highWitness', 'SmoothDensity.Strip.bracket', 'SmoothDensity.Strip.gaps', 'SmoothDensity.Strip.binary4',
+            "SmoothDensity.integers", "SmoothDensity.interval", "SmoothDensity.Window.window"}
 if {name for name, _ in got} != expected:
     raise SystemExit("Missing conclusion in the axiom report")
 for name, axioms in got:

@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\al}{\alpha}
+\title{Irrationality on finite strips of the increment array\\in Erd\H os Problem 168}
+\author{Juan Rusakiewicz Serna}
+\date{23 December 2026 \quad Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+\normalsize
+Let $f(a,b)$ be the increase in the minimum corner cover when the
+point of weight $2^a3^b$ enters the staircase. We prove that every
+nonnegative rational combination of the binary series of finitely
+many rows $b\ge4$, with positive weight at $4$, is irrational.
+The argument produces arbitrarily long simultaneous constant blocks
+and rules out an eventually constant fourth row. It does not settle
+irrationality of the full density.
+\end{abstract}
+
+\section{The observable}
+Put $\al=\log_2 3$. For $(a,b)\in\mathbb Z_{\ge0}^2$ consider the set
+$D$ of all nonnegative lattice points $(i,j)$ with $i+\al j\le a+\al b$.
+Write $\tau(D)$ for the minimum number of points meeting every triple
+$\{(i,j),(i+1,j),(i,j+1)\}$ contained in $D$. Define
+\[
+ f(a,b)=\tau(D)-\tau(D\setminus\{(a,b)\}),\qquad
+ X_b=\sum_{a\ge0}2^{-a} f(a,b).
+\]
+The increment is zero or one, since adding the new point to an old
+cover suffices. The density in Problem 168 is
+$\rho=1-\frac13\sum_{b\ge0}3^{-b}X_b$ by \cite{LLY}.
+Yang \cite{Yang} studied an auxiliary observable on dyadic rays.
+Here we use the increments of the optimum itself.
+
+\begin{theorem}\label{main}
+For every finite $B\ge4$ and rational $w_4,\ldots,w_B\ge0$ with
+$w_4>0$, the number $\sum_{b=4}^B w_b X_b$ is irrational.
+In particular $X_4$ and every strip with weights $3^{-b}$ starting
+at $b=4$ are irrational.
+\end{theorem}
+
+We recall the exact cover formula of Li, Li and Yang \cite{LLY}.
+Count points of colour $i-j$ modulo three, and write $\ell_j$ for
+row lengths and $d_j=\ell_j-\ell_{j+1}$. Subtract one from the count
+of colour $\ell_0-1$ if $d_0=2$, or from colour $\ell_0$ if
+$(d_0,d_1,d_2)=(1,2,2)$. Otherwise make no correction. The minimum
+of the three resulting counts is $\tau$. For $b\ge4$, deleting
+$(a,b)$ leaves the first four lengths unchanged. Relative to the
+colour $a-b$ of the new point, $f(a,b)=1$ precisely when the corrected
+count of relative colour zero is a minimum, including ties.
+
+\newpage
+\section{Columns and a rotation}
+Use coordinates $x=a-i$, $y=b-j$, so the relative colour is $y-x$.
+Write $U_r(a)$ for the count of colour $r$ in
+\[
+ 1\le x\le a,\qquad -\fl{x/\al}\le y\le0 .
+\]
+The rest consists of the origin, the rows
+$1\le y\le b$, $-\fl{\al y}\le x\le0$, and the positive rectangle
+$1\le x\le a$, $1\le y\le b$. For fixed $b\ge4$ the corrected
+counts therefore equal $U_r(a)$ plus bounded terms, modulo a
+common additive constant. Indeed every three columns of the
+rectangle contribute equally to all colours.
+
+Let $z=e^{2\pi i/3}$ and $\theta=(1+1/\al)/3$, which is irrational
+by unique factorisation. For $r$ modulo three let $S_r(a)$ count
+$1\le i\le a$ with $-\fl{3i\theta}\equiv r$ and let $T_r(a)$
+count those with $1-i\equiv r$. Summing each column gives
+\[
+ (1-z)\sum_r U_r(a)z^r
+ =\sum_{i=1}^a(z^{-i-\fl{i/\al}}-z^{1-i}).
+\]
+The coefficients of both sides sum to zero before evaluating at $z$.
+Since the only rational relation on $1,z,z^2$ is a multiple of
+$1+z+z^2=0$, we have
+\begin{equation}\label{diff}
+ U_r(a)-U_{r-1}(a)= S_r(a)-T_r(a).
+\end{equation}
+
+\begin{lemma}\label{blocks}
+For any positive integer $L$ and fixed $B\ge4$ there are arbitrarily
+late blocks of $L$ consecutive columns on which all the $f(a,b)$,
+$4\le b\le B$, have the same value.
+\end{lemma}
+\begin{proof}
+Take denominators $q$ of continued fraction convergents $p/q$ of
+$\theta$, omitting multiples of three. Infinitely many remain since
+successive denominators are coprime. On any $q$ consecutive indices,
+the number of visits to each third of the circle differs by at most
+one from either $\fl{q/3}$ or $\lceil q/3\rceil$ in the following
+precise sense. Starting at the same phase, compare the $q$ visits
+with the grid obtained using $p/q$ instead. The grid count is a
+floor or ceiling. All displacements have the same sign and magnitude
+less than $1/q$. Each endpoint can be crossed by at most one point,
+with entries and exits of opposite effect. Hence the count differs
+from that grid count by at most one. Since each $T_r$ increases by
+a floor or ceiling, every difference in \eqref{diff} changes by at
+most two over $q$ steps.
+
+Pass to a subsequence on which the three integers
+$e_r=3S_r(q)-q$ are fixed. They are bounded by the grid estimate,
+and none is zero since $3\nmid q$. For each fixed $a$, the first
+$a$ visits following $q$ eventually have the same labels as the
+first $a$ visits, since $q\theta$ tends to zero modulo one and
+no positive iterate is a boundary. Thus for each $k$ there are
+arbitrarily large $a$ with $3S_r(a)-a=k e_r$ for every $r$.
+This follows by induction, appending a sufficiently large $q$ to
+one fixed index already obtained. Now $|3T_r(a)-a|\le2$, so all
+three pairwise colour gaps can be made simultaneously arbitrarily
+large in absolute value. They change by at most one per column
+by \eqref{diff}. The bounded corrections for finitely many rows
+cannot change the unique minimiser throughout the next $L$ columns
+if the starting gaps are large enough.
+\end{proof}
+
+\section{Two recurring digits}
+Write $x=U_1-U_0$ and $y=U_2-U_0$. At $b=4$ the four positive rows
+with $x$-coordinate nonpositive in the lattice description contribute
+$(5,7,6)$. We have $d_0=2$ and the correction is in relative colour
+one. Including the origin and the rectangle, the two differences
+from colour zero become
+\[
+ (x,y)+
+ \begin{cases}
+ (0,0)&a\equiv0\pmod3,\\
+ (-1,-1)&a\equiv1\pmod3,\\
+ (-1,0)&a\equiv2\pmod3 .
+ \end{cases}
+\]
+The two small evaluations needed below are
+\[
+\begin{array}{c|rrr|rr}
+a&U_0&U_1&U_2&x&y\\\midrule
+96&996&994&995&-2&-1\\
+4228&1880895&1880898&1880898&3&3
+\end{array}
+\]
+For reproduction, $1054/665<\al<4701/2966$ follows by comparing
+integer powers. The reciprocal endpoints are Farey neighbours,
+so no fraction of denominator at most $4228<4701+1054$ lies
+strictly between them. Thus for column $i\le4228$ put
+$m=\fl{2966i/4701}$. Add $\fl{(m+3-s)/3}$ to $U_r$, where
+$s\in\{0,1,2\}$ represents $-i-r$ modulo three.
+
+For every retained $q$, both $x$ and $y$ change by at most two
+under the shift by $q$. At $96+q$ the first corrected difference
+is strictly negative since $3\nmid q$. At $4228+q$ both differences
+are nonnegative. Hence $f(96+q,4)=0$ and $f(4228+q,4)=1$ infinitely often.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Clear denominators so the weights are integers. Put $M=\sum w_b$
+and $d_a=\sum w_b f(a,b)$. If the sum were rational, the tails
+$R_n=\sum_{j\ge1}2^{-j}d_{n+j}$ would take finitely many values,
+since they lie in $[0,M]$ and have bounded denominators. By
+Lemma~\ref{blocks}, arbitrarily long blocks consist entirely of zeroes
+or entirely of $M$'s. A block of length $L$ puts the preceding tail
+within $M2^{-L}$ of its corresponding endpoint. Finiteness forces
+some tail to equal an endpoint, forcing all subsequent digits to be
+that endpoint. This contradicts the two recurring digits at $b=4$.
+\end{proof}
+
+\paragraph{Scope and credit.}
+Infinite strips lose the common denominator for the digits. Rows zero
+to three also require a separate boundary analysis. The Lean file
+\texttt{Strip.lean} checks the numerical table, the rational bracket
+and two arithmetic implications. The remaining proof is written.
+OpenAI Codex (GPT-6) developed and wrote the argument and checks under
+the author's direction. Independent mathematical review is pending.
+
+\begin{thebibliography}{2}
+\bibitem{LLY} J.~Li, S.~Li and X.~Yang,
+\href{https://arxiv.org/abs/2612.11149}{An exact formula for the density of sets without $\{n,2n,3n\}$}, 2026.
+\bibitem{Yang} C.~Yang,
+\href{https://github.com/yccshen/erdos-168-dyadic-rays/blob/2837002382b7328c4f854570633f19ab388313f6/note.md}{Irrationality along dyadic rays for a three-colour minimum observable}, research note.
+\end{thebibliography}
+\end{document}
